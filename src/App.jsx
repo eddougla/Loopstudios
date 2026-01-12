@@ -16,6 +16,10 @@ import curiosityMobile from "./assets/images/mobile/image-curiosity.jpg";
 import curiosityDesktop from "./assets/images/desktop/image-curiosity.jpg";
 import fisheyeMobile from "./assets/images/mobile/image-fisheye.jpg";
 import fisheyeDesktop from "./assets/images/desktop/image-fisheye.jpg";
+import FacebookIcon from "./assets/images/icon-facebook.svg";
+import TwitterIcon from "./assets/images/icon-twitter.svg";
+import PinterestIcon from "./assets/images/icon-pinterest.svg";
+import InstagramIcon from "./assets/images/icon-instagram.svg";
 
 const mainNavLinks = [
   { label: "About", href: "#" },
@@ -84,7 +88,21 @@ const creations = [
   },
 ];
 
-// CreationsCard
+const footerLinks = [
+  { label: "About", href: "#" },
+  { label: "Careers", href: "#" },
+  { label: "Events", href: "#" },
+  { label: "Products", href: "#" },
+  { label: "Support", href: "#" },
+];
+
+const socialLinks = [
+  { name: "Facebook", icon: FacebookIcon, href: "#" },
+  { name: "Twitter", icon: TwitterIcon, href: "#" },
+  { name: "Pinterest", icon: PinterestIcon, href: "#" },
+  { name: "Instagram", icon: InstagramIcon, href: "#" },
+];
+
 function CreationsCard({ title, mobileImage, desktopImage, alt }) {
   return (
     <article className="group relative overflow-hidden cursor-pointer">
@@ -193,6 +211,63 @@ function App() {
           </div>
         </div>
       </section>
+
+      {/* Footer */}
+      <footer className="bg-black">
+        <div className="container max-w-6xl py-10 mx-auto px-6">
+          <div className="flex flex-col gap-8 md:flex-row md:justify-between md:items-start">
+            {/* FooterBrand */}
+            <div className="flex flex-col items-center gap-8 md:items-start md:gap-6">
+              {/* Logo */}
+              <img src={logo} alt="Loopstudios" className="h-8" />
+              {/* FooterNav */}
+              <nav aria-label="Footer navigation">
+                <ul className="flex flex-col items-center gap-4 font-bold text-white md:flex-row md:gap-6">
+                  {footerLinks.map((link) => (
+                    <li key={link.label}>
+                      <a
+                        href={link.href}
+                        className="hover:border-b hover:border-blue-50 pb-1 transition-colors"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+
+            {/* FooterSocial */}
+            <div className="flex flex-col items-center gap-4 md:items-end">
+              {/* SocialLinks */}
+              <nav aria-label="Social media">
+                <ul className="flex gap-4">
+                  {socialLinks.map((social) => (
+                    <li key={social.name}>
+                      <a
+                        href={social.href}
+                        className="block transition-opacity hover:opacity-70"
+                        aria-label={social.name}
+                      >
+                        <img
+                          src={social.icon}
+                          alt=""
+                          className="h-6"
+                          aria-hidden="true"
+                        />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              {/* Copyright */}
+              <p className="text-gray-500 font-bold text-sm">
+                © 2024 Loopstudios. All Rights Reserved
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }
