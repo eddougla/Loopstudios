@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import logo from "./assets/images/logo.svg";
 import interative from "./assets/images/desktop/image-interactive.jpg";
 import deepEarthMobile from "./assets/images/mobile/image-deep-earth.jpg";
@@ -123,13 +125,64 @@ function CreationsCard({ title, mobileImage, desktopImage, alt }) {
 }
 
 function App() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const toggleMenu = () => {
+    setIsMenuOpen(!isMenuOpen);
+  };
+
+  // Hamburger container variants
+  const hamburgerContainerVariants = {
+    closed: { rotate: 0 },
+    open: { rotate: 90, x: -2 },
+  };
+
+  // Hamburger line variants
+  const hamburgerTopVariants = {
+    closed: { rotate: 0, y: 4 },
+    open: { rotate: 45, y: 8 },
+  };
+
+  const hamburgerMiddleVariants = {
+    closed: { opacity: 1, y: 11 },
+    open: { opacity: 0, y: 9 },
+  };
+
+  const hamburgerBottomVariants = {
+    closed: { rotate: 0, y: 18 },
+    open: { rotate: -45, y: 8 },
+  };
+
+  // Mobile menu variants
+  const mobileMenuVariants = {
+    hidden: {
+      opacity: 0,
+      x: "100%",
+    },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: {
+        duration: 0.3,
+        ease: "easeInOut",
+      },
+    },
+    exit: {
+      opacity: 0,
+      x: "100%",
+      transition: {
+        duration: 0.3,
+        ease: "easeInOut",
+      },
+    },
+  };
+
   return (
     <>
       {/* Header */}
       <header id="hero" className="relative">
         <div className="container max-w-6xl mx-auto px-6 py-12">
           {/* MainNavigation */}
-          <nav className="flex items-center justify-between font-bold text-white">
+          <nav className="flex justify-between font-bold text-white">
             {/* Logo */}
             <img src={logo} alt="Company Logo" />
             {/* DesktopMenu */}
@@ -145,12 +198,82 @@ function App() {
                 </li>
               ))}
             </ul>
+            {/* MobileMenuButton */}
+            <button
+              onClick={toggleMenu}
+              type="button"
+              className={`z-50 w-8 h-8 md:hidden focus:outline-none focus:ring-2 focus:ring-white flex items-center justify-center ${
+                isMenuOpen ? "fixed top-12 right-6" : "relative"
+              }`}
+              aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
+              aria-controls="mobile-menu"
+            >
+              <motion.div
+                className="w-6 h-6 relative"
+                variants={hamburgerContainerVariants}
+                animate={isMenuOpen ? "open" : "closed"}
+                transition={{ duration: 0.25 }}
+              >
+                <motion.span
+                  className="absolute w-6 h-0.5 bg-white left-0 top-0"
+                  variants={hamburgerTopVariants}
+                  animate={isMenuOpen ? "open" : "closed"}
+                  transition={{ duration: 0.5 }}
+                />
+                <motion.span
+                  className="absolute w-6 h-0.5 bg-white left-0 top-0"
+                  variants={hamburgerMiddleVariants}
+                  animate={isMenuOpen ? "open" : "closed"}
+                  transition={{ duration: 0.5 }}
+                />
+                <motion.span
+                  className="absolute w-6 h-0.5 bg-white left-0 top-0"
+                  variants={hamburgerBottomVariants}
+                  animate={isMenuOpen ? "open" : "closed"}
+                  transition={{ duration: 0.5 }}
+                />
+              </motion.div>
+            </button>
           </nav>
           {/* HeroHeading */}
           <h1 className="max-w-lg mt-32 mb-32 p-4 font-sans text-4xl text-white uppercase border-2 md:p-10 md:mt-32 md:mb-32 md:text-6xl">
             Impressive Experiences That Deliver
           </h1>
         </div>
+        {/* MobileMenu  */}
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.nav
+              id="mobile-menu"
+              className="fixed inset-0 z-40 bg-black pt-40 md:hidden"
+              aria-label="Mobile navigation"
+              variants={mobileMenuVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+            >
+              <ul className="flex flex-col gap-3 pl-12 text-lg text-white uppercase">
+                {mainNavLinks.map((link, index) => (
+                  <motion.li
+                    key={link.label}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                  >
+                    <a
+                      href={link.href}
+                      className="hover:text-pink-500 transition-colors"
+                      onClick={toggleMenu}
+                    >
+                      {link.label}
+                    </a>
+                  </motion.li>
+                ))}
+              </ul>
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </header>
       {/* FeatureSection */}
       <section id="feature" className="py-32">
