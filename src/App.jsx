@@ -1,5 +1,21 @@
-import Logo from "./assets/images/logo.svg";
-import ImageInterative from "./assets/images/desktop/image-interactive.jpg";
+import logo from "./assets/images/logo.svg";
+import interative from "./assets/images/desktop/image-interactive.jpg";
+import deepEarthMobile from "./assets/images/mobile/image-deep-earth.jpg";
+import deepEarthDesktop from "./assets/images/desktop/image-deep-earth.jpg";
+import nightArcadeMobile from "./assets/images/mobile/image-night-arcade.jpg";
+import nightArcadeDesktop from "./assets/images/desktop/image-night-arcade.jpg";
+import soccerTeamMobile from "./assets/images/mobile/image-soccer-team.jpg";
+import soccerTeamDesktop from "./assets/images/desktop/image-soccer-team.jpg";
+import gridMobile from "./assets/images/mobile/image-grid.jpg";
+import gridDesktop from "./assets/images/desktop/image-grid.jpg";
+import fromAboveMobile from "./assets/images/mobile/image-from-above.jpg";
+import fromAboveDesktop from "./assets/images/desktop/image-from-above.jpg";
+import pocketBorealisMobile from "./assets/images/mobile/image-pocket-borealis.jpg";
+import pocketBorealisDesktop from "./assets/images/desktop/image-pocket-borealis.jpg";
+import curiosityMobile from "./assets/images/mobile/image-curiosity.jpg";
+import curiosityDesktop from "./assets/images/desktop/image-curiosity.jpg";
+import fisheyeMobile from "./assets/images/mobile/image-fisheye.jpg";
+import fisheyeDesktop from "./assets/images/desktop/image-fisheye.jpg";
 
 const mainNavLinks = [
   { label: "About", href: "#" },
@@ -8,6 +24,85 @@ const mainNavLinks = [
   { label: "Products", href: "#" },
   { label: "Support", href: "#" },
 ];
+
+const creations = [
+  {
+    id: 1,
+    title: "Deep Earth",
+    mobileImage: deepEarthMobile,
+    desktopImage: deepEarthDesktop,
+    alt: "Aerial view of deep earth terrain",
+  },
+  {
+    id: 2,
+    title: "Night Arcade",
+    mobileImage: nightArcadeMobile,
+    desktopImage: nightArcadeDesktop,
+    alt: "Night arcade gaming experience",
+  },
+  {
+    id: 3,
+    title: "Soccer Team VR",
+    mobileImage: soccerTeamMobile,
+    desktopImage: soccerTeamDesktop,
+    alt: "Soccer team VR experience",
+  },
+  {
+    id: 4,
+    title: "The Grid",
+    mobileImage: gridMobile,
+    desktopImage: gridDesktop,
+    alt: "The Grid VR experience",
+  },
+  {
+    id: 5,
+    title: "From Up Above VR",
+    mobileImage: fromAboveMobile,
+    desktopImage: fromAboveDesktop,
+    alt: "Aerial view from above VR experience",
+  },
+  {
+    id: 6,
+    title: "Pocket Borealis",
+    mobileImage: pocketBorealisMobile,
+    desktopImage: pocketBorealisDesktop,
+    alt: "Pocket Borealis aurora experience",
+  },
+  {
+    id: 7,
+    title: "The Curiosity",
+    mobileImage: curiosityMobile,
+    desktopImage: curiosityDesktop,
+    alt: "The Curiosity rover experience",
+  },
+  {
+    id: 8,
+    title: "Make It Fisheye",
+    mobileImage: fisheyeMobile,
+    desktopImage: fisheyeDesktop,
+    alt: "Fisheye lens VR experience",
+  },
+];
+
+// CreationsCard
+function CreationsCard({ title, mobileImage, desktopImage, alt }) {
+  return (
+    <article className="group relative overflow-hidden cursor-pointer">
+      <picture>
+        <source media="(min-width: 768px)" srcSet={desktopImage} />
+        <img
+          src={mobileImage}
+          alt={alt}
+          className="w-full transition-transform duration-200 md:group-hover:scale-110"
+        />
+      </picture>
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/70"></div>
+      <h3 className="absolute bottom-6 left-6 text-2xl text-white uppercase">
+        {title}
+      </h3>
+    </article>
+  );
+}
 
 function App() {
   return (
@@ -18,7 +113,7 @@ function App() {
           {/* MainNavigation */}
           <nav className="flex items-center justify-between font-bold text-white">
             {/* Logo */}
-            <img src={Logo} alt="Company Logo" />
+            <img src={logo} alt="Company Logo" />
             {/* DesktopMenu */}
             <ul className="hidden font-alata md:flex md:gap-8">
               {mainNavLinks.map((link) => (
@@ -44,7 +139,7 @@ function App() {
         <div className="container relative max-w-6xl mx-auto px-6 md:px-0">
           {/* FeatureImage */}
           <img
-            src={ImageInterative}
+            src={interative}
             alt="Person wearing VR headset experiencing interactive virtual reality"
             className="w-full"
           />
@@ -59,6 +154,42 @@ function App() {
               globe. Our award-winning creations have transformed businesses
               through digital experiences that bind to their brand.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* CreationsSection */}
+      <section id="creations" className="py-32">
+        <div className="container max-w-6xl mx-auto px-6">
+          {/* SectionHeader */}
+          <div className="flex flex-col items-center gap-6 mb-12 md:flex-row md:justify-between md:mb-20">
+            <h2 className="text-4xl text-center uppercase md:text-left md:text-5xl">
+              Our Creations
+            </h2>
+            <button
+              className="hidden btn md:block"
+              aria-label="View all creations"
+            >
+              See All
+            </button>
+          </div>
+          {/* CreationsGrid */}
+          <div className="grid gap-6 md:grid-cols-4 md:gap-8">
+            {creations.map((creation) => (
+              <CreationsCard
+                key={creation.id}
+                title={creation.title}
+                mobileImage={creation.mobileImage}
+                desktopImage={creation.desktopImage}
+                alt={creation.alt}
+              />
+            ))}
+          </div>
+          {/* MobileButton */}
+          <div className="mt-10 md:hidden">
+            <button className="btn w-full" aria-label="View all creations">
+              See All
+            </button>
           </div>
         </div>
       </section>
