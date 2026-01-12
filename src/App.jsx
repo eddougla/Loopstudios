@@ -1,4 +1,5 @@
 import Logo from "./assets/images/logo.svg";
+import ImageInterative from "./assets/images/desktop/image-interactive.jpg";
 
 const mainNavLinks = [
   { label: "About", href: "#" },
@@ -38,6 +39,29 @@ function App() {
           </h1>
         </div>
       </header>
+      {/* FeatureSection */}
+      <section id="feature" className="py-32">
+        <div className="container relative max-w-6xl mx-auto px-6 md:px-0">
+          {/* FeatureImage */}
+          <img
+            src={ImageInterative}
+            alt="Person wearing VR headset experiencing interactive virtual reality"
+            className="w-full"
+          />
+          {/* FeatureContent */}
+          <div className="bg-white text-center mt-12 p-6 md:absolute md:right-0 md:bottom-0 md:max-w-lg md:py-20 md:pl-20 md:pr-6 md:text-left md:mt-0">
+            <h2 className="mb-6 font-sans text-4xl uppercase md:text-5xl">
+              The leader in interactive VR
+            </h2>
+            <p className="text-gray-700 max-w-md mx-auto md:mx-0">
+              Founded in 2011, Loopstudios has been producing world-class
+              virtual reality projects for some of the best companies around the
+              globe. Our award-winning creations have transformed businesses
+              through digital experiences that bind to their brand.
+            </p>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
