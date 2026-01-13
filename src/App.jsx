@@ -17,7 +17,7 @@ import FeatureSection from "./components/FeatureSection";
 import CreationsGrid from "./components/CreationsGrid";
 import CreationsCard from "./components/CreationsCard";
 import Button from "./components/Button";
-import NavLinkList from "./components/NavLinkList";
+import NavLinkListItem from "./components/NavLinkListItem";
 import MobileNavLinkList from "./components/MobileNavLinkList";
 import MobileMenu from "./components/MobileMenu";
 import LoadingSpinner from "./components/LoadingSpinner";
@@ -48,7 +48,7 @@ function App() {
             <Logo altText="Company Logo" />
             <MainNavigation>
               {navLinks?.length > 0 && (
-                <NavLinkList
+                <NavLinkListItem
                   links={navLinks}
                   className="hover:border-b hover:border-blue-50 pb-1 transition-colors"
                 />
@@ -121,7 +121,7 @@ function App() {
           <Logo altText="Company Logo" />
           <FooterNavigation id="footer-nav" label="Footer navigation">
             {navLinks?.length > 0 && (
-              <NavLinkList
+              <NavLinkListItem
                 links={navLinks}
                 className="hover:border-b hover:border-blue-50 pb-1 transition-colors"
               />

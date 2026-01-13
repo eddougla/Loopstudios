@@ -1,7 +1,7 @@
 import { memo } from "react";
 import Link from "./Link";
 
-const NavLinkList = memo(({ links, className = "", onClick }) => {
+const NavLinkListItem = memo(({ links, className = "", onClick }) => {
   return (
     <>
       {links.map((link) => (
@@ -19,6 +19,6 @@ const NavLinkList = memo(({ links, className = "", onClick }) => {
   );
 });
 
-NavLinkList.displayName = "NavLinkList";
+NavLinkListItem.displayName = "NavLinkListItem";
 
-export default NavLinkList;
+export default NavLinkListItem;
